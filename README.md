@@ -46,9 +46,9 @@ Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 |---|---|---|---|
 | Usuarios | `/api/usuarios` | Juan Carlos | ✅ Listo |
 | Avistamientos | `/api/avistamientos` | Juan Carlos | ✅ Listo |
-| Roles | `/api/roles` | | Pendiente |
+| Roles | `/api/roles` | Juan Carlos | ✅ Listo |
 | Grupos_taxonomicos | `/api/grupos-taxonomicos` | | Pendiente |
-| Estados_conservacion | `/api/estados-conservacion` | | Pendiente |
+| Estados_conservacion | `/api/estados-conservacion` | Juan Carlos | ✅ Listo |
 | Habitats | `/api/habitats` | | Pendiente |
 | Zonas | `/api/zonas` | | Pendiente |
 | Logros | `/api/logros` | | Pendiente |
