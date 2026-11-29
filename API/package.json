@@ -1,0 +1,16 @@
+{
+  "name": "bitacora-biodiversidad-api",
+  "version": "1.0.0",
+  "description": "API de la Bitácora de Biodiversidad (SC-609 NoSQL, Universidad Fidélitas)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongoose": "^9.0.0"
+  }
+}
