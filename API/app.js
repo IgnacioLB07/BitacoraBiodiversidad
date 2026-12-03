@@ -21,12 +21,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Para agregar una: crear los 4 archivos, descomentar su línea y probar en Postman.
 
 // Catálogos
-app.use('/api', require('./routes/rolRoutes'));                    // /api/roles          ✅
-// app.use('/api', require('./routes/grupoTaxonomicoRoutes'));     // /api/grupos-taxonomicos
+app.use('/api', require('./routes/rolRoutes'));                    // /api/roles                ✅
+app.use('/api', require('./routes/grupoTaxonomicoRoutes'));        // /api/grupos-taxonomicos   ✅
 app.use('/api', require('./routes/estadoConservacionRoutes'));     // /api/estados-conservacion ✅
-// app.use('/api', require('./routes/habitatRoutes'));             // /api/habitats
-// app.use('/api', require('./routes/zonaRoutes'));                // /api/zonas
-// app.use('/api', require('./routes/logroRoutes'));               // /api/logros
+app.use('/api', require('./routes/habitatRoutes'));                // /api/habitats             ✅
+app.use('/api', require('./routes/zonaRoutes'));                   // /api/zonas                ✅
+app.use('/api', require('./routes/logroRoutes'));                  // /api/logros               ✅
 // app.use('/api', require('./routes/especieRoutes'));             // /api/especies
 
 // Principales
