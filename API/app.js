@@ -27,7 +27,7 @@ app.use('/api', require('./routes/estadoConservacionRoutes'));     // /api/estad
 // app.use('/api', require('./routes/habitatRoutes'));             // /api/habitats
 // app.use('/api', require('./routes/zonaRoutes'));                // /api/zonas
 // app.use('/api', require('./routes/logroRoutes'));               // /api/logros
-// app.use('/api', require('./routes/especieRoutes'));             // /api/especies
+app.use('/api', require('./routes/especieRoutes'));             // /api/especies
 
 // Principales
 app.use('/api', require('./routes/usuarioRoutes'));                // /api/usuarios       ✅
@@ -35,7 +35,7 @@ app.use('/api', require('./routes/avistamientoRoutes'));           // /api/avist
 
 // Ligadas a un avistamiento
 // app.use('/api', require('./routes/fotoRoutes'));                // /api/fotos
-// app.use('/api', require('./routes/comentarioRoutes'));          // /api/comentarios
+app.use('/api', require('./routes/comentarioRoutes'));          // /api/comentarios
 // app.use('/api', require('./routes/validacionRoutes'));          // /api/validaciones
 
 const PORT = process.env.PORT || 5000; // En Mac el 5000 lo puede usar AirPlay; en ese caso usar PORT=3000
