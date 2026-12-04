@@ -52,7 +52,7 @@ Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 | Habitats | `/api/habitats` | Ignacio Leitón | ✅ Listo |
 | Zonas | `/api/zonas` | Ignacio Leitón | ✅ Listo |
 | Logros | `/api/logros` | Ignacio Leitón | ✅ Listo |
-| Especies | `/api/especies` | | Jimena Rivera | ✅ Listo
+| Especies | `/api/especies` | Jimena Rivera | ✅ Listo | 
 | Fotos | `/api/fotos` | | Pendiente |
-| Comentarios | `/api/comentarios` | | Jimena Rivera | ✅ Listo
+| Comentarios | `/api/comentarios` | Jimena Rivera | ✅ Listo | ✅ Listo
 | Validaciones | `/api/validaciones` | | Pendiente |
