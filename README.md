@@ -47,12 +47,12 @@ Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 | Usuarios | `/api/usuarios` | Juan Carlos | ✅ Listo |
 | Avistamientos | `/api/avistamientos` | Juan Carlos | ✅ Listo |
 | Roles | `/api/roles` | Juan Carlos | ✅ Listo |
-| Grupos_taxonomicos | `/api/grupos-taxonomicos` | | Pendiente |
+| Grupos_taxonomicos | `/api/grupos-taxonomicos` | Andrés | ✅ Listo |
 | Estados_conservacion | `/api/estados-conservacion` | Juan Carlos | ✅ Listo |
-| Habitats | `/api/habitats` | | Pendiente |
-| Zonas | `/api/zonas` | | Pendiente |
-| Logros | `/api/logros` | | Pendiente |
-| Especies | `/api/especies` | | Pendiente |
-| Fotos | `/api/fotos` | | Pendiente |
+| Habitats | `/api/habitats` | Andrés | ✅ Listo |
+| Zonas | `/api/zonas` | Andrés | ✅ Listo |
+| Logros | `/api/logros` | Andrés | ✅ Listo |
+| Especies | `/api/especies` | | ✅ Listo |
+| Fotos | `/api/fotos` | Andrés | ✅ Listo |
 | Comentarios | `/api/comentarios` | | Pendiente |
-| Validaciones | `/api/validaciones` | | Pendiente |
+| Validaciones | `/api/validaciones` | Andrés | ✅ Listo |
