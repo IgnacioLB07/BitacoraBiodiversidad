@@ -56,6 +56,22 @@ class UsuarioController {
       manejarError(res, err);
     }
   }
+
+  async login(req, res) {
+    try {
+      const { correo, contrasena } = req.body;
+      if (!correo || !contrasena) {
+        return res.status(400).json({ error: 'Correo y contraseña requeridos' });
+      }
+      const usuario = await usuarioService.login(correo, contrasena);
+      if (!usuario) {
+        return res.status(401).json({ error: 'Correo o contraseña incorrectos' });
+      }
+      res.json(usuario);
+    } catch (err) {
+      manejarError(res, err);
+    }
+  }
 }
 
 module.exports = new UsuarioController();

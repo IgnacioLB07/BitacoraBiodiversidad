@@ -1,27 +1,25 @@
-// services/grupoTaxonomicoService.js
 const GrupoTaxonomico = require('../models/grupoTaxonomico');
 
 class GrupoTaxonomicoService {
-  async createGrupoTax(data) {
-    const grupoTax = new GrupoTaxonomico(data);
-    await grupoTax.save();
-    const creado = grupoTax.toObject();
-    return creado;
+  async createGrupoTaxonomico(data) {
+    const grupo = new GrupoTaxonomico(data);
+    await grupo.save();
+    return grupo;
   }
 
-  async getGruposTax() {
+  async getGruposTaxonomicos() {
     return await GrupoTaxonomico.find().sort({ nombre: 1 });
   }
 
-  async getGrupoTax(id) {
+  async getGrupoTaxonomico(id) {
     return await GrupoTaxonomico.findById(id);
   }
 
-  async updateGrupoTax(id, data) {
+  async updateGrupoTaxonomico(id, data) {
     return await GrupoTaxonomico.findByIdAndUpdate(id, data, { returnDocument: 'after' });
   }
 
-  async deleteGrupoTax(id) {
+  async deleteGrupoTaxonomico(id) {
     return await GrupoTaxonomico.findByIdAndDelete(id);
   }
 }

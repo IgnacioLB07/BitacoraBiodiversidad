@@ -1,12 +1,10 @@
-// services/zonaService.js
 const Zona = require('../models/zona');
 
 class ZonaService {
   async createZona(data) {
     const zona = new Zona(data);
     await zona.save();
-    const creado = zona.toObject();
-    return creado;
+    return zona;
   }
 
   async getZonas() {

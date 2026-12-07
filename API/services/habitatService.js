@@ -1,12 +1,10 @@
-// services/habitatService.js
 const Habitat = require('../models/habitat');
 
 class HabitatService {
   async createHabitat(data) {
     const habitat = new Habitat(data);
     await habitat.save();
-    const creado = habitat.toObject();
-    return creado;
+    return habitat;
   }
 
   async getHabitats() {

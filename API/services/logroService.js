@@ -1,12 +1,10 @@
-// services/logroService.js
 const Logro = require('../models/logro');
 
 class LogroService {
   async createLogro(data) {
     const logro = new Logro(data);
     await logro.save();
-    const creado = logro.toObject();
-    return creado;
+    return logro;
   }
 
   async getLogros() {

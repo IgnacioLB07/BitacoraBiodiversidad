@@ -1,12 +1,11 @@
-// routes/zonaRoutes.js
 const express = require('express');
 const router = express.Router();
 const zonaController = require('../controllers/zonaController');
 
-router.get('/zonas', zonaController.getZonas);       // listar
-router.post('/zonas', zonaController.createZona);    // agregar
-router.get('/zonas/:id', zonaController.getZona);    // ver uno
-router.put('/zonas/:id', zonaController.updateZona); // actualizar
-router.delete('/zonas/:id', zonaController.deleteZona); // eliminar
+router.get('/zonas', zonaController.getZonas);
+router.post('/zonas', zonaController.createZona);
+router.get('/zonas/:id', zonaController.getZona);
+router.put('/zonas/:id', zonaController.updateZona);
+router.delete('/zonas/:id', zonaController.deleteZona);
 
 module.exports = router;

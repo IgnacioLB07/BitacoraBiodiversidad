@@ -1,4 +1,3 @@
-// controllers/habitatController.js
 const habitatService = require('../services/habitatService');
 const manejarError = require('./manejarError');
 
@@ -14,8 +13,8 @@ class HabitatController {
 
   async getHabitats(req, res) {
     try {
-      const habitat = await habitatService.getHabitats();
-      res.json(habitat);
+      const habitats = await habitatService.getHabitats();
+      res.json(habitats);
     } catch (err) {
       manejarError(res, err);
     }
@@ -24,9 +23,7 @@ class HabitatController {
   async getHabitat(req, res) {
     try {
       const habitat = await habitatService.getHabitat(req.params.id);
-      if (!habitat) {
-        return res.status(404).json({ error: 'Habitat no encontrado' });
-      }
+      if (!habitat) return res.status(404).json({ error: 'Hábitat no encontrado' });
       res.json(habitat);
     } catch (err) {
       manejarError(res, err);
@@ -36,9 +33,7 @@ class HabitatController {
   async updateHabitat(req, res) {
     try {
       const habitat = await habitatService.updateHabitat(req.params.id, req.body);
-      if (!habitat) {
-        return res.status(404).json({ error: 'Habitat no encontrado' });
-      }
+      if (!habitat) return res.status(404).json({ error: 'Hábitat no encontrado' });
       res.json(habitat);
     } catch (err) {
       manejarError(res, err);
@@ -48,10 +43,8 @@ class HabitatController {
   async deleteHabitat(req, res) {
     try {
       const habitat = await habitatService.deleteHabitat(req.params.id);
-      if (!habitat) {
-        return res.status(404).json({ error: 'Habitat no encontrado' });
-      }
-      res.json({ message: 'Habitat eliminado' });
+      if (!habitat) return res.status(404).json({ error: 'Hábitat no encontrado' });
+      res.json({ message: 'Hábitat eliminado' });
     } catch (err) {
       manejarError(res, err);
     }

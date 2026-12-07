@@ -1,57 +1,50 @@
-// controllers/grupoTaxonomicoController.js
 const grupoTaxonomicoService = require('../services/grupoTaxonomicoService');
 const manejarError = require('./manejarError');
 
 class GrupoTaxonomicoController {
-  async createGrupoTax(req, res) {
+  async createGrupoTaxonomico(req, res) {
     try {
-      const grupoTax = await grupoTaxonomicoService.createGrupoTax(req.body);
-      res.status(201).json(grupoTax);
+      const grupo = await grupoTaxonomicoService.createGrupoTaxonomico(req.body);
+      res.status(201).json(grupo);
     } catch (err) {
       manejarError(res, err);
     }
   }
 
-  async getGruposTax(req, res) {
+  async getGruposTaxonomicos(req, res) {
     try {
-      const grupoTax = await grupoTaxonomicoService.getGruposTax();
-      res.json(grupoTax);
+      const grupos = await grupoTaxonomicoService.getGruposTaxonomicos();
+      res.json(grupos);
     } catch (err) {
       manejarError(res, err);
     }
   }
 
-  async getGrupoTax(req, res) {
+  async getGrupoTaxonomico(req, res) {
     try {
-      const grupoTax = await grupoTaxonomicoService.getGrupoTax(req.params.id);
-      if (!grupoTax) {
-        return res.status(404).json({ error: 'Grupo Taxonomico no encontrado' });
-      }
-      res.json(grupoTax);
+      const grupo = await grupoTaxonomicoService.getGrupoTaxonomico(req.params.id);
+      if (!grupo) return res.status(404).json({ error: 'Grupo taxonómico no encontrado' });
+      res.json(grupo);
     } catch (err) {
       manejarError(res, err);
     }
   }
 
-  async updateGrupoTax(req, res) {
+  async updateGrupoTaxonomico(req, res) {
     try {
-      const grupoTax = await grupoTaxonomicoService.updateGrupoTax(req.params.id, req.body);
-      if (!grupoTax) {
-        return res.status(404).json({ error: 'Grupo Taxonomico no encontrado' });
-      }
-      res.json(grupoTax);
+      const grupo = await grupoTaxonomicoService.updateGrupoTaxonomico(req.params.id, req.body);
+      if (!grupo) return res.status(404).json({ error: 'Grupo taxonómico no encontrado' });
+      res.json(grupo);
     } catch (err) {
       manejarError(res, err);
     }
   }
 
-  async deleteGrupoTax(req, res) {
+  async deleteGrupoTaxonomico(req, res) {
     try {
-      const grupoTax = await grupoTaxonomicoService.deleteGrupoTax(req.params.id);
-      if (!grupoTax) {
-        return res.status(404).json({ error: 'Grupo Taxonomico no encontrado' });
-      }
-      res.json({ message: 'Grupo Taxonomico eliminado' });
+      const grupo = await grupoTaxonomicoService.deleteGrupoTaxonomico(req.params.id);
+      if (!grupo) return res.status(404).json({ error: 'Grupo taxonómico no encontrado' });
+      res.json({ message: 'Grupo taxonómico eliminado' });
     } catch (err) {
       manejarError(res, err);
     }
