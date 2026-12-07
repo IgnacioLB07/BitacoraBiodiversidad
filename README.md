@@ -53,6 +53,6 @@ Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 | Zonas | `/api/zonas` | Ignacio Leitón | ✅ Listo |
 | Logros | `/api/logros` | Ignacio Leitón | ✅ Listo |
 | Especies | `/api/especies` | Jimena Rivera | ✅ Listo | 
-| Fotos | `/api/fotos` | | Pendiente |
+| Fotos | `/api/fotos` | Andrés | ✅ Listo |
 | Comentarios | `/api/comentarios` | Jimena Rivera | ✅ Listo | ✅ Listo
-| Validaciones | `/api/validaciones` | | Pendiente |
+| Validaciones | `/api/validaciones` | Andrés | ✅ Listo |
