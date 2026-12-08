@@ -3,378 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bitácora de Biodiversidad</title>
+  <title>Bitácora de Biodiversidad · Costa Rica</title>
+  <meta name="description" content="Registra la fauna y flora que ves y ayuda a mapear la biodiversidad de Costa Rica, provincia por provincia." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/landing.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="brand-lockup">
-        <div class="brand-mark" aria-hidden="true">
-          <i data-lucide="trees"></i>
-        </div>
-        <div>
-          <span class="eyebrow">Observatorio de Campo · Costa Rica</span>
-          <h1>Bitácora de Biodiversidad</h1>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button id="btnCuenta" class="icon-circle user-trigger" title="Cuenta / Iniciar sesión" aria-label="Cuenta de usuario">
-          <i data-lucide="user"></i>
-          <span id="userLabel" class="user-trigger-label hidden"></span>
-        </button>
-        <button id="btnHeaderNuevo" class="btn-pill-primary">
-          <i data-lucide="plus"></i>
-          <span>Registrar</span>
-        </button>
-      </div>
-    </header>
 
-    <div class="view-switcher" role="tablist" aria-label="Cambiar vista">
-      <button class="view-tab active" data-view="catalogo">
-        <i data-lucide="layout-grid"></i>
-        <span>Catálogo</span>
+  <!-- Navegación -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-bosque sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <i class="bi bi-tree-fill"></i> Bitácora de Biodiversidad
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
       </button>
-      <button class="view-tab" data-view="actividad">
-        <i data-lucide="clock"></i>
-        <span>Actividad</span>
-      </button>
-    </div>
-
-    <div id="vistaCatalogo">
-      <section class="search-panel" id="searchPanel">
-        <div class="search-input-wrap">
-          <i data-lucide="search"></i>
-          <input id="inputBuscar" type="search" placeholder="Buscar especie, nombre científico, zona u observador..." />
-        </div>
-        <div class="filter-pills" role="tablist" aria-label="Filtrar por estado">
-          <button class="pill active" data-estado="todos">Todos <span id="countTodos">0</span></button>
-          <button class="pill" data-estado="confirmado">Confirmados <span id="countConfirmados">0</span></button>
-          <button class="pill" data-estado="pendiente">Pendientes <span id="countPendientes">0</span></button>
-          <button class="pill" data-estado="corregido">Corregidos <span id="countCorregidos">0</span></button>
-        </div>
-      </section>
-
-      <main class="app-main">
-        <section class="section-block">
-          <div class="section-head">
-            <h2>Registros recientes</h2>
-            <span id="statFotosBadge" class="soft-chip"><i data-lucide="camera"></i> 0 fotos</span>
-          </div>
-          <div id="gridAvistamientos" class="cards-grid" aria-live="polite"></div>
-        </section>
-      </main>
-    </div>
-
-    <div id="vistaActividad" class="hidden">
-      <section class="section-block">
-        <div class="section-head">
-          <h2>Bitácora de actividad</h2>
-          <span id="statValidacionesBadge" class="soft-chip"><i data-lucide="check-circle-2"></i> 0 revisiones</span>
-        </div>
-        <div id="vlogHighlights" class="vlog-highlights"></div>
-        <div id="listaActividad" class="activity-list"></div>
-      </section>
-    </div>
-
-    <nav class="floating-nav" aria-label="Navegación principal">
-      <button class="nav-btn active" data-nav="inicio" title="Todos los registros">
-        <i data-lucide="compass"></i>
-      </button>
-      <button id="btnNuevoAvistamiento" class="nav-btn nav-capture" title="Nuevo avistamiento" aria-label="Nuevo avistamiento">
-        <i data-lucide="scan-line"></i>
-      </button>
-      <button class="nav-btn" data-nav="pendientes" title="Pendientes por validar">
-        <i data-lucide="badge-check"></i>
-      </button>
-    </nav>
-  </div>
-
-  <div id="modalDetalle" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detalleTitulo">
-    <div class="sheet-modal">
-      <div class="hero-media" id="detalleHero">
-        <img id="detalleHeroImg" src="" alt="" class="hidden" />
-        <div id="detalleHeroPlaceholder" class="hero-placeholder">
-          <i data-lucide="leaf"></i>
-          <small id="detalleHeroUrl"></small>
-        </div>
-
-        <button class="hero-btn hero-back" data-close="modalDetalle" aria-label="Volver">
-          <i data-lucide="chevron-left"></i>
-        </button>
-
-        <span id="detalleBadge" class="hero-status-pill"></span>
-
-        <div id="heroDots" class="hero-dots"></div>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+          <li class="nav-item"><a class="nav-link" href="#mapa">Mapa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#especies">Especies</a></li>
+          <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
+          <li class="nav-item"><a class="nav-link" href="explorar.html?cuenta=login">Iniciar sesión</a></li>
+          <li class="nav-item"><a class="btn btn-light btn-sm text-bosque fw-semibold" href="explorar.html?cuenta=registro">Únete</a></li>
+        </ul>
       </div>
+    </div>
+  </nav>
 
-      <div class="sheet-body">
-        <div class="sheet-title-row">
-          <div>
-            <p id="detalleSubtitulo" class="scientific-label"></p>
-            <h2 id="detalleTitulo">Especie</h2>
-            <div id="detalleTags" class="detail-tags"></div>
-          </div>
-          <div class="sheet-family">
-            <span class="meta-label">Zona</span>
-            <strong id="detalleZona">—</strong>
+  <!-- Hero -->
+  <header class="hero bg-bosque text-white">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-6 py-5">
+          <p class="eyebrow mb-2">Ciencia ciudadana · Costa Rica</p>
+          <h1 class="titulo-voz mb-3">Cada avistamiento cuenta la historia de nuestro bosque</h1>
+          <p class="lead mb-4">Registra la fauna y flora que ves y ayuda a mapear la biodiversidad del país, provincia por provincia. Expertos validan cada identificación.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light btn-lg text-bosque fw-semibold" href="explorar.html?cuenta=registro">Únete y registra</a>
+            <a class="btn btn-outline-light btn-lg" href="explorar.html">Explorar avistamientos</a>
           </div>
         </div>
-
-        <p id="detalleNotas" class="sheet-desc"></p>
-
-        <div class="metrics-grid">
-          <div class="metric-item">
-            <div class="metric-icon"><i data-lucide="shield-check"></i></div>
-            <div>
-              <span class="meta-label">Validación</span>
-              <strong id="detalleEstadoText">—</strong>
-            </div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-icon"><i data-lucide="user"></i></div>
-            <div>
-              <span class="meta-label">Observador</span>
-              <strong id="detalleUsuario">—</strong>
-            </div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-icon"><i data-lucide="calendar"></i></div>
-            <div>
-              <span class="meta-label">Fecha</span>
-              <strong id="detalleFecha">—</strong>
-            </div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-icon"><i data-lucide="map-pin"></i></div>
-            <div>
-              <span class="meta-label">Coordenadas</span>
-              <strong id="detalleCoords">—</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="sheet-tabs" role="tablist">
-          <button class="sheet-tab active" data-tab="tabFotos"><i data-lucide="camera"></i> Fotos (<span id="detalleFotosCount">0</span>)</button>
-          <button class="sheet-tab" data-tab="tabValidaciones"><i data-lucide="check-circle-2"></i> Validaciones (<span id="detalleValidacionesCount">0</span>)</button>
-          <button class="sheet-tab" data-tab="tabComentarios"><i data-lucide="message-square"></i> Comentarios (<span id="detalleComentariosCount">0</span>)</button>
-        </div>
-
-        <div id="tabFotos" class="tab-panel">
-          <div id="listaFotos" class="fotos-grid"></div>
-          <div id="gateFoto" class="auth-gate hidden">
-            <p>Inicia sesión para subir fotografías a este avistamiento.</p>
-            <button type="button" class="btn btn-dark btn-sm-pill" data-open-cuenta>Iniciar sesión / Crear cuenta</button>
-          </div>
-          <form id="formFoto" class="inline-form">
-            <h4>Agregar fotografía</h4>
-            <div class="form-row">
-              <label for="fotoArchivo">Subir imagen (Base64)</label>
-              <input id="fotoArchivo" type="file" accept="image/jpeg,image/png,image/webp" />
-            </div>
-            <div class="form-row">
-              <input id="fotoUrl" type="text" placeholder="O pega una URL (https://... o /img/...)" />
-            </div>
-            <div class="form-row two-cols">
-              <select id="fotoFormato" required>
-                <option value="jpg">jpg</option>
-                <option value="jpeg">jpeg</option>
-                <option value="png">png</option>
-                <option value="webp">webp</option>
-              </select>
-              <input id="fotoPeso" type="number" min="0" placeholder="Peso KB" />
-            </div>
-            <button type="submit" class="btn btn-dark btn-full">Guardar foto</button>
-          </form>
-        </div>
-
-        <div id="tabValidaciones" class="tab-panel hidden">
-          <div id="listaValidaciones" class="timeline"></div>
-          <div id="gateValidacion" class="auth-gate hidden">
-            <p id="gateValidacionMsg">Inicia sesión con una cuenta de experto para validar.</p>
-            <button type="button" id="btnGateValLogin" class="btn btn-dark btn-sm-pill" data-open-cuenta>Iniciar sesión / Crear cuenta</button>
-          </div>
-          <form id="formValidacion" class="inline-form">
-            <h4>Emitir validación de experto</h4>
-            <div class="form-row">
-              <label for="valResultado">Resultado</label>
-              <select id="valResultado" required>
-                <option value="confirmado">Confirmar especie</option>
-                <option value="corregido">Corregir especie</option>
-              </select>
-            </div>
-            <div id="grupoEspecieSugerida" class="form-row hidden">
-              <label for="valEspecieSugerida">Especie sugerida</label>
-              <select id="valEspecieSugerida"></select>
-            </div>
-            <div class="form-row">
-              <label for="valComentario">Comentario técnico</label>
-              <textarea id="valComentario" rows="2" placeholder="Observaciones sobre la identificación..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-dark btn-full">Registrar validación</button>
-          </form>
-        </div>
-
-        <div id="tabComentarios" class="tab-panel hidden">
-          <div id="listaComentarios" class="timeline"></div>
-          <div id="gateComentario" class="auth-gate hidden">
-            <p>Inicia sesión para escribir un comentario.</p>
-            <button type="button" class="btn btn-dark btn-sm-pill" data-open-cuenta>Iniciar sesión / Crear cuenta</button>
-          </div>
-          <form id="formComentario" class="inline-form">
-            <div class="form-row">
-              <input id="comTexto" type="text" maxlength="300" placeholder="Escribe un comentario..." required />
-            </div>
-            <button type="submit" class="btn btn-dark btn-full">Publicar comentario</button>
-          </form>
+        <div class="col-lg-6 d-none d-lg-block">
+          <!-- Animales ilustrados (dibujos propios) -->
+          <svg class="escena" viewBox="0 0 420 360" aria-hidden="true">
+            <path d="M0 330 Q110 290 210 320 T420 300 V360 H0Z" fill="#085041" />
+            <path d="M40 360 V200 Q40 170 70 160 L70 360Z" fill="#0b5c48" />
+            <rect x="150" y="38" width="270" height="10" rx="5" fill="#04342C" />
+            <g class="perezoso">
+              <line x1="300" y1="44" x2="302" y2="96" stroke="#C9A77C" stroke-width="6" stroke-linecap="round" />
+              <line x1="334" y1="44" x2="332" y2="96" stroke="#C9A77C" stroke-width="6" stroke-linecap="round" />
+              <ellipse cx="317" cy="118" rx="38" ry="30" fill="#B08D63" />
+              <circle cx="317" cy="150" r="21" fill="#D9BF96" />
+              <ellipse cx="309" cy="148" rx="6" ry="4.5" fill="#5C4127" />
+              <ellipse cx="325" cy="148" rx="6" ry="4.5" fill="#5C4127" />
+              <path d="M310 159 Q317 164 324 159" stroke="#5C4127" stroke-width="2" fill="none" />
+            </g>
+            <g class="flota">
+              <g transform="translate(120 170)">
+                <path class="ala izq" d="M0 0 C-40 -46 -62 -9 -46 21 C-31 40 -9 18 0 0Z" fill="#378ADD" />
+                <path class="ala der" d="M0 0 C40 -46 62 -9 46 21 C31 40 9 18 0 0Z" fill="#378ADD" />
+                <rect x="-3" y="-18" width="6" height="40" rx="3" fill="#0C447C" />
+              </g>
+            </g>
+            <g class="flota rapido">
+              <g transform="translate(240 250)">
+                <ellipse cx="0" cy="0" rx="18" ry="9" fill="#5DCAA5" />
+                <circle cx="17" cy="-4" r="8" fill="#5DCAA5" />
+                <line x1="23" y1="-4" x2="46" y2="-1" stroke="#04342C" stroke-width="3" stroke-linecap="round" />
+                <path class="ala der" d="M-3 -5 C3 -34 18 -34 9 -3Z" fill="#E1F5EE" />
+                <path d="M-18 0 L-34 -6 L-31 6Z" fill="#1D9E75" />
+              </g>
+            </g>
+          </svg>
         </div>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div id="modalNuevo" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nuevoTitulo">
-    <div class="sheet-modal">
-      <div class="capture-viewfinder">
-        <img id="newPreviewImg" class="hidden" alt="Vista previa" />
-        <div class="viewfinder-frame">
-          <span class="vf-tl"></span><span class="vf-tr"></span>
-          <span class="vf-bl"></span><span class="vf-br"></span>
-          <p id="newPreviewLabel">Selecciona una fotografía para el registro</p>
-        </div>
-        <button class="hero-btn hero-close" data-close="modalNuevo" aria-label="Cerrar"><i data-lucide="x"></i></button>
+  <main>
+    <!-- Contadores en vivo -->
+    <section class="container contadores" aria-label="La bitácora en números">
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><div class="tarjeta-numero"><i class="bi bi-binoculars"></i><span class="numero" data-contador="avistamientos">0</span><small>avistamientos</small></div></div>
+        <div class="col-6 col-md-3"><div class="tarjeta-numero"><i class="bi bi-flower1"></i><span class="numero" data-contador="especies">0</span><small>especies</small></div></div>
+        <div class="col-6 col-md-3"><div class="tarjeta-numero"><i class="bi bi-geo-alt"></i><span class="numero" data-contador="provincias">0</span><small>provincias con reportes</small></div></div>
+        <div class="col-6 col-md-3"><div class="tarjeta-numero"><i class="bi bi-people"></i><span class="numero" data-contador="observadores">0</span><small>observadores</small></div></div>
       </div>
+    </section>
 
-      <form id="formNuevoAvistamiento" class="sheet-body">
-        <h2 id="nuevoTitulo" style="margin:0 0 12px">Nuevo avistamiento</h2>
-
-        <div class="form-row">
-          <label for="newFotoArchivo">Fotografía (Base64) o URL abajo</label>
-          <input id="newFotoArchivo" type="file" accept="image/jpeg,image/png,image/webp" />
-        </div>
-        <div class="form-row two-cols">
-          <input id="newFotoUrl" type="text" placeholder="O pega una URL (opcional)" />
-          <select id="newFotoFormato">
-            <option value="jpg">jpg</option>
-            <option value="jpeg">jpeg</option>
-            <option value="png">png</option>
-            <option value="webp">webp</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label for="newEspecie">Especie</label>
-          <select id="newEspecie" required></select>
-        </div>
-
-        <div class="form-row two-cols">
-          <div>
-            <label for="newZona">Zona</label>
-            <select id="newZona" required></select>
-          </div>
-          <div>
-            <label for="newFecha">Fecha</label>
-            <input id="newFecha" type="date" required />
+    <!-- Mapa por provincias -->
+    <section id="mapa" class="container py-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h2 class="titulo-voz h1 mb-1">Un mapa vivo de Costa Rica</h2>
+          <p class="text-secondary mb-3">Pasa el mouse por una provincia para ver sus reportes. Haz clic para ver el detalle por cantón.</p>
+          <div id="contenedorMapa" class="mapa"></div>
+          <div class="leyenda d-flex flex-wrap gap-3 small text-secondary mt-2">
+            <span><i class="cuadro" style="background:#D3D1C7"></i>Sin reportes</span>
+            <span><i class="cuadro" style="background:#9FE1CB"></i>1 a 2</span>
+            <span><i class="cuadro" style="background:#1D9E75"></i>3 a 5</span>
+            <span><i class="cuadro" style="background:#0F6E56"></i>6 o más</span>
           </div>
         </div>
-
-        <div class="form-row two-cols">
-          <div>
-            <label for="newLat">Latitud</label>
-            <input id="newLat" type="number" step="any" value="10.17" required />
-          </div>
-          <div>
-            <label for="newLng">Longitud</label>
-            <input id="newLng" type="number" step="any" value="-83.96" required />
+        <div class="col-lg-5">
+          <div class="panel-provincia" id="panelProvincia" aria-live="polite">
+            <p class="text-secondary small mb-1" id="ppAyuda">Pasa el mouse por una provincia</p>
+            <h3 class="h4 mb-1" id="ppNombre">Costa Rica</h3>
+            <p class="mb-3" id="ppResumen">Cargando reportes…</p>
+            <ul class="list-unstyled mb-0 small" id="ppCantones"></ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="form-row">
-          <label for="newNotas">Notas</label>
-          <textarea id="newNotas" rows="2" maxlength="500" placeholder="Comportamiento, hábitat, hora..."></textarea>
-        </div>
+    <!-- Especies -->
+    <section id="especies" class="bg-suave py-5">
+      <div class="container">
+        <h2 class="titulo-voz h1 mb-1">Especies que nos ha mostrado el bosque</h2>
+        <p class="text-secondary mb-4">Pasa el mouse (o toca) cada tarjeta para conocerla.</p>
+        <div class="row g-3" id="tarjetasEspecies"></div>
+      </div>
+    </section>
 
-        <button type="submit" class="btn btn-dark btn-full">Guardar avistamiento</button>
-      </form>
+    <!-- Cómo funciona -->
+    <section class="container py-5">
+      <div class="row g-4 text-center">
+        <div class="col-md-4"><i class="bi bi-camera paso-icono"></i><h3 class="h5 mt-2">1. Registra</h3><p class="text-secondary mb-0">Sube la foto, la fecha y el lugar donde viste a la especie.</p></div>
+        <div class="col-md-4"><i class="bi bi-chat-dots paso-icono"></i><h3 class="h5 mt-2">2. Comenta</h3><p class="text-secondary mb-0">La comunidad comparte datos y preguntas sobre cada avistamiento.</p></div>
+        <div class="col-md-4"><i class="bi bi-patch-check paso-icono"></i><h3 class="h5 mt-2">3. Se valida</h3><p class="text-secondary mb-0">Biólogos y guías confirman o corrigen la identificación.</p></div>
+      </div>
+    </section>
+
+    <!-- Llamado final -->
+    <section class="cierre py-5">
+      <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <p class="titulo-voz h3 mb-0 text-bosque">¿Viste algo hoy? Regístralo en un minuto.</p>
+        <a class="btn btn-bosque btn-lg" href="explorar.html?cuenta=registro">Crear mi cuenta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 small text-secondary">
+    <div class="container">
+      <p class="mb-1">Bitácora de Biodiversidad · Proyecto final SC-609 Base de datos NoSQL · Universidad Fidélitas</p>
+      <p class="mb-1">Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), vía <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a>.</p>
+      <p class="mb-0" id="creditosFotos"></p>
     </div>
-  </div>
+  </footer>
 
-  <div id="modalCuenta" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cuentaTitulo">
-    <div class="sheet-modal modal-cuenta">
-      <div class="cuenta-header">
-        <div class="cuenta-avatar">
-          <i data-lucide="user"></i>
-        </div>
-        <div>
-          <h2 id="cuentaTitulo">Tu cuenta</h2>
-          <p id="cuentaSubtitulo" class="muted">Explora libremente o inicia sesión para registrar y validar.</p>
-        </div>
-        <button class="hero-btn hero-close" data-close="modalCuenta" aria-label="Cerrar"><i data-lucide="x"></i></button>
-      </div>
-
-      <div id="vistaLogueado" class="cuenta-body hidden">
-        <div class="profile-card">
-          <div>
-            <strong id="perfilNombre">—</strong>
-            <span id="perfilCorreo" class="muted"></span>
-          </div>
-          <span id="perfilRol" class="soft-chip"></span>
-        </div>
-        <div id="perfilLogros" class="perfil-logros"></div>
-        <button id="btnCerrarSesion" class="btn btn-outline btn-full">Cerrar sesión</button>
-      </div>
-
-      <div id="vistaAuth" class="cuenta-body">
-        <div class="sheet-tabs" role="tablist">
-          <button class="sheet-tab active" data-auth-tab="panelLogin">Iniciar sesión</button>
-          <button class="sheet-tab" data-auth-tab="panelRegistro">Crear usuario</button>
-        </div>
-
-        <form id="panelLogin" class="auth-panel">
-          <div class="form-row">
-            <label for="loginCorreo">Correo electrónico</label>
-            <input id="loginCorreo" type="email" placeholder="nombre@correo.com" required />
-          </div>
-          <div class="form-row">
-            <label for="loginPass">Contraseña</label>
-            <input id="loginPass" type="password" placeholder="Tu contraseña" required />
-          </div>
-          <button type="submit" class="btn btn-dark btn-full">Entrar</button>
-        </form>
-
-        <form id="panelRegistro" class="auth-panel hidden">
-          <div class="form-row">
-            <label for="regNombre">Nombre completo</label>
-            <input id="regNombre" type="text" placeholder="Ej. Sofía Méndez" required />
-          </div>
-          <div class="form-row">
-            <label for="regCorreo">Correo electrónico</label>
-            <input id="regCorreo" type="email" placeholder="sofia@correo.com" required />
-          </div>
-          <div class="form-row two-cols">
-            <div>
-              <label for="regPass">Contraseña</label>
-              <input id="regPass" type="password" minlength="4" placeholder="Mínimo 4 caracteres" required />
-            </div>
-            <div>
-              <label for="regRol">Rol</label>
-              <select id="regRol" required>
-                <option value="rol_user">Observador (usuario)</option>
-                <option value="rol_exp">Experto en biodiversidad</option>
-              </select>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-dark btn-full">Crear cuenta y entrar</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-  <script src="js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>
