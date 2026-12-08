@@ -905,3 +905,14 @@ initEventos();
 actualizarEstadoCuentaUI();
 refreshIcons();
 cargarDatos();
+
+// Enlaces desde la landing: explorar.html?cuenta=registro | ?cuenta=login | ?nuevo=1
+(function abrirDesdeLanding() {
+  const params = new URLSearchParams(location.search);
+  const cuenta = params.get('cuenta');
+  if (cuenta) {
+    $('btnCuenta').click();
+    document.querySelector(`[data-auth-tab="${cuenta === 'registro' ? 'panelRegistro' : 'panelLogin'}"]`)?.click();
+  }
+  if (params.get('nuevo')) $('btnHeaderNuevo').click();
+})();

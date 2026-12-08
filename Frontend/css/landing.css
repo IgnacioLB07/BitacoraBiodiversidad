@@ -1,0 +1,71 @@
+/* css/landing.css — página de inicio (sobre Bootstrap) */
+:root {
+  --bosque: #0F6E56;
+  --bosque-oscuro: #085041;
+  --menta: #E1F5EE;
+  --suave: #f6f7f5;
+}
+
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1b1e1c; }
+.titulo-voz { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; }
+
+.bg-bosque { background-color: var(--bosque); }
+.text-bosque { color: var(--bosque-oscuro) !important; }
+.bg-suave { background-color: var(--suave); }
+.btn-bosque { background: var(--bosque); color: #fff; }
+.btn-bosque:hover, .btn-bosque:focus { background: var(--bosque-oscuro); color: #fff; }
+
+/* Hero */
+.hero { padding-bottom: 4rem; overflow: hidden; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; }
+.hero .lead { color: var(--menta); max-width: 34rem; }
+.eyebrow { color: #9FE1CB; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.escena { width: 100%; max-height: 380px; }
+
+/* Animaciones de los animales */
+@keyframes aletea { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.25); } }
+@keyframes flota  { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-8px, -14px); } }
+@keyframes mece   { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.ala { transform-box: fill-box; animation: aletea .45s infinite ease-in-out; }
+.ala.izq { transform-origin: right center; }
+.ala.der { transform-origin: left center; }
+.flota { animation: flota 2.6s infinite ease-in-out; }
+.flota.rapido { animation-duration: 1.7s; animation-delay: .4s; }
+.perezoso { transform-origin: 317px 44px; animation: mece 3.4s infinite ease-in-out; }
+
+/* Contadores: se montan sobre el borde del hero */
+.contadores { margin-top: -2.5rem; position: relative; z-index: 2; }
+.tarjeta-numero { background: #fff; border-radius: 16px; padding: 1.1rem 1.25rem; box-shadow: 0 6px 20px rgba(8, 80, 65, .12); display: flex; flex-direction: column; }
+.tarjeta-numero i { color: var(--bosque); font-size: 1.4rem; }
+.tarjeta-numero .numero { font-size: 2.1rem; font-weight: 700; line-height: 1.1; margin-top: .25rem; }
+.tarjeta-numero small { color: #6c757d; }
+
+/* Mapa */
+.mapa svg { width: 100%; height: auto; max-height: 460px; }
+.mapa .prov { stroke: #fff; stroke-width: 1.5; cursor: pointer; transition: opacity .2s, transform .2s; }
+.mapa .prov:hover, .mapa .prov:focus { opacity: .8; outline: none; }
+.mapa .prov.activa { stroke: #04342C; stroke-width: 3; }
+.leyenda .cuadro { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.panel-provincia { background: var(--suave); border-radius: 16px; padding: 1.5rem; min-height: 220px; }
+.panel-provincia li { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px solid #e7ebe8; }
+
+/* Tarjetas que se voltean */
+.tarjeta-especie { perspective: 900px; height: 280px; cursor: pointer; }
+.tarjeta-especie .interior { position: relative; width: 100%; height: 100%; transition: transform .7s; transform-style: preserve-3d; }
+.tarjeta-especie:hover .interior, .tarjeta-especie:focus .interior, .tarjeta-especie.volteada .interior { transform: rotateY(180deg); }
+.tarjeta-especie .cara { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; overflow: hidden; }
+.tarjeta-especie .frente img { width: 100%; height: 100%; object-fit: cover; }
+.tarjeta-especie .frente .nombre { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem .9rem; color: #fff; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); }
+.tarjeta-especie .reverso { transform: rotateY(180deg); background: #fff; padding: 1.25rem; display: flex; flex-direction: column; border: 1px solid #e7ebe8; }
+.tarjeta-especie .credito { margin-top: auto; font-size: .72rem; color: #6c757d; }
+.estado { align-self: flex-start; display: inline-block; font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; }
+
+.paso-icono { font-size: 2rem; color: var(--bosque); }
+.cierre { background: var(--menta); }
+footer a { color: inherit; }
+
+/* Si la persona pidió menos movimiento, se apagan las animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .ala, .flota, .perezoso { animation: none; }
+  .tarjeta-especie .interior { transition: none; }
+}
