@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Explorar · Bitácora de Biodiversidad</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon_tree.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +14,7 @@
 <body>
   <div class="app-shell">
     <header class="app-header">
-      <a href="/" class="brand-lockup" title="Ir al inicio" style="text-decoration:none;color:inherit">
+      <a href="index.html" class="brand-lockup" title="Ir al inicio" style="text-decoration:none;color:inherit">
         <div class="brand-mark" aria-hidden="true">
           <i data-lucide="trees"></i>
         </div>
@@ -159,9 +160,9 @@
         </div>
 
         <div class="sheet-tabs" role="tablist">
-          <button class="sheet-tab active" data-tab="tabFotos"><i data-lucide="camera"></i> Fotos (<span id="detalleFotosCount">0</span>)</button>
-          <button class="sheet-tab" data-tab="tabValidaciones"><i data-lucide="check-circle-2"></i> Validaciones (<span id="detalleValidacionesCount">0</span>)</button>
-          <button class="sheet-tab" data-tab="tabComentarios"><i data-lucide="message-square"></i> Comentarios (<span id="detalleComentariosCount">0</span>)</button>
+          <button class="sheet-tab active" data-tab="tabFotos"><i data-lucide="camera"></i> Fotos <span id="detalleFotosCount">0</span></button>
+          <button class="sheet-tab" data-tab="tabValidaciones"><i data-lucide="check-circle-2"></i> Validaciones <span id="detalleValidacionesCount">0</span></button>
+          <button class="sheet-tab" data-tab="tabComentarios"><i data-lucide="message-square"></i> Comentarios <span id="detalleComentariosCount">0</span></button>
         </div>
 
         <div id="tabFotos" class="tab-panel">
@@ -324,6 +325,7 @@
           <span id="perfilRol" class="soft-chip"></span>
         </div>
         <div id="perfilLogros" class="perfil-logros"></div>
+        <button id="btnIrAdmin" class="btn btn-outline btn-full hidden" type="button">Ir a panel Administrador</button>
         <button id="btnCerrarSesion" class="btn btn-outline btn-full">Cerrar sesión</button>
       </div>
 

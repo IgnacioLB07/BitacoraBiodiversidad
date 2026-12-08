@@ -237,9 +237,31 @@ function actualizarEstadoCuentaUI() {
     $('btnGateValLogin').classList.add('hidden');
   }
 
+  if (typeof gestionarAccesoAdmin === 'function') {
+    gestionarAccesoAdmin(u);
+  }
+
   if (state.avistamientoActivoId && state.avistamientos.some((a) => a._id === state.avistamientoActivoId)) {
     renderDetalle(state.avistamientoActivoId);
   }
+}
+
+function gestionarAccesoAdmin(usuario = typeof state !== 'undefined' ? state.usuarioActual : null) {
+  const btn = document.getElementById('btnIrAdmin');
+  if (!btn) return;
+
+  if (!btn.dataset.adminBound) {
+    btn.dataset.adminBound = '1';
+    btn.addEventListener('click', () => {
+      const actual = typeof state !== 'undefined' ? state.usuarioActual : null;
+      if (!actual) return;
+      window.location.href = './admin.html';
+    });
+  }
+
+  const rol = String(usuario?.rolId || usuario?.rol || '').toLowerCase();
+  const esAdmin = Boolean(usuario && (usuario.rolId === 'rol_admin' || rol === 'rol_admin' || rol === 'admin'));
+  btn.classList.toggle('hidden', !esAdmin);
 }
 
 function exigirLogin(mensaje = 'Inicia sesión o crea una cuenta para continuar') {

@@ -1,5 +1,5 @@
 // js/admin.js — Panel de administración: tablas dinámicas con agregar, editar y eliminar (consume la API con fetch)
-const API = '/api';
+const API = 'http://localhost:5000/api';
 const SESION = 'bitacora_usuario'; // misma sesión que usa la página principal
 
 const $ = (id) => document.getElementById(id);

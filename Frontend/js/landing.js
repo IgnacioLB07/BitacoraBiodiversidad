@@ -1,5 +1,5 @@
 // js/landing.js — página de inicio: contadores, mapa por provincias y tarjetas de especies (datos en vivo de la API)
-const API = '/api';
+const API = 'http://localhost:5000/api';
 const $ = (id) => document.getElementById(id);
 
 // Fotos de Wikimedia Commons (licencias libres, con crédito). La clave es el _id de la especie en la BD.
