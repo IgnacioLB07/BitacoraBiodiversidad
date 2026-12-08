@@ -179,16 +179,16 @@ crear("Usuarios", ["_id", "nombre", "correo", "contrasena", "rolId", "fechaRegis
     items: { bsonType: "object", required: ["logroId", "fecha"], properties: { logroId: { bsonType: "string" }, fecha: { bsonType: "date" } } }
   }
 });
-// Contraseñas: valores de ejemplo (en el Avance 3 se generan con bcrypt)
+// Contraseñas encriptadas con bcrypt (el texto original no se publica en el repo; se comparte en privado con el grupo)
 bd.Usuarios.insertMany([
-  { _id: "usr01", nombre: "María Rojas", correo: "maria@correo.com", contrasena: "$2b$10$ejemploHashMaria", rolId: "rol_user", fechaRegistro: new Date("2026-09-01"),
+  { _id: "usr01", nombre: "María Rojas", correo: "maria@correo.com", contrasena: "$2b$10$xF/4/rz4aSx4234XHXcPZe0.zNJQhW0YtYr/FUNHlCM3R6QbBeeWe", rolId: "rol_user", fechaRegistro: new Date("2026-09-01"),
     logros: [{ logroId: "log01", fecha: new Date("2026-09-20") }, { logroId: "log03", fecha: new Date("2026-10-15") }] },
-  { _id: "usr02", nombre: "Carlos Vargas", correo: "carlos@correo.com", contrasena: "$2b$10$ejemploHashCarlos", rolId: "rol_exp", fechaRegistro: new Date("2026-09-02"),
+  { _id: "usr02", nombre: "Carlos Vargas", correo: "carlos@correo.com", contrasena: "$2b$10$dEsETihbT6eubVAqXqmaB.0gR6CNgcHXTA.a5.Z807gcFN0MTD3zi", rolId: "rol_exp", fechaRegistro: new Date("2026-09-02"),
     logros: [{ logroId: "log01", fecha: new Date("2026-09-25") }] },
-  { _id: "usr03", nombre: "Ana Solís", correo: "ana@correo.com", contrasena: "$2b$10$ejemploHashAna", rolId: "rol_user", fechaRegistro: new Date("2026-09-10"),
+  { _id: "usr03", nombre: "Ana Solís", correo: "ana@correo.com", contrasena: "$2b$10$EuMJx4unleh3odDw.bn1D.Z9mESG5y/nT4ABVFt.mgzUZD/sf1Ke6", rolId: "rol_user", fechaRegistro: new Date("2026-09-10"),
     logros: [{ logroId: "log01", fecha: new Date("2026-09-28") }, { logroId: "log04", fecha: new Date("2026-10-11") }] },
-  { _id: "usr04", nombre: "Luis Mora", correo: "luis@correo.com", contrasena: "$2b$10$ejemploHashLuis", rolId: "rol_exp", fechaRegistro: new Date("2026-09-12"), logros: [] },
-  { _id: "usr05", nombre: "Admin Bitácora", correo: "admin@bitacora.cr", contrasena: "$2b$10$ejemploHashAdmin", rolId: "rol_admin", fechaRegistro: new Date("2026-08-30"), logros: [] }
+  { _id: "usr04", nombre: "Luis Mora", correo: "luis@correo.com", contrasena: "$2b$10$h8lim2wpDqIWrsVjMICirO3XXgJJhuxUuBLE7H2mWYuRbRmYQHfOm", rolId: "rol_exp", fechaRegistro: new Date("2026-09-12"), logros: [] },
+  { _id: "usr05", nombre: "Admin Bitácora", correo: "admin@bitacora.cr", contrasena: "$2b$10$y9wrE4tq5vXgiqkQQMOmiOfzlyC6mkLIKbxWEZLlDW6bgev1kG3XK", rolId: "rol_admin", fechaRegistro: new Date("2026-08-30"), logros: [] }
 ]);
 
 // ---------------------------------------------------------------- 9. Avistamientos (colección principal, la del CRUD)

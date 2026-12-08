@@ -25,6 +25,12 @@ Tecnologías utilizadas
    `cd API` → `npm install` → `npm start`
 3. La API queda en `http://localhost:5000/api`.
 
+# Cuentas de prueba
+`BaseDatos/crear_bd.js` crea 5 cuentas de prueba: 1 admin (admin@bitacora.cr, entra a `/admin.html`), 2 expertos y 2 usuarios.
+Las contraseñas se guardan encriptadas con bcrypt y **no se publican en este repositorio**: se comparten en privado dentro del grupo.
+
+En la página pública solo se pueden crear cuentas de usuario o experto. Los administradores se crean desde el panel admin.
+
 # Cómo agregar una colección a la API
 Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 
