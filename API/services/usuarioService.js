@@ -1,9 +1,22 @@
 // services/usuarioService.js
+const bcrypt = require('bcryptjs');
 const Usuario = require('../models/usuario');
 
+const RONDAS = 10; // costo de bcrypt
+
 class UsuarioService {
+  // Si viene una contraseña, se guarda encriptada (nunca en texto plano)
+  async encriptarContrasena(data) {
+    if (data.contrasena) {
+      data.contrasena = await bcrypt.hash(data.contrasena, RONDAS);
+    } else {
+      delete data.contrasena; // al editar, contraseña vacía = no se cambia
+    }
+    return data;
+  }
+
   async createUsuario(data) {
-    const usuario = new Usuario(data);
+    const usuario = new Usuario(await this.encriptarContrasena(data));
     await usuario.save();
     const creado = usuario.toObject();
     delete creado.contrasena; // no devolver la contraseña en la respuesta
@@ -19,7 +32,7 @@ class UsuarioService {
   }
 
   async updateUsuario(id, data) {
-    return await Usuario.findByIdAndUpdate(id, data, { returnDocument: 'after' });
+    return await Usuario.findByIdAndUpdate(id, await this.encriptarContrasena(data), { returnDocument: 'after' });
   }
 
   async deleteUsuario(id) {
@@ -28,7 +41,7 @@ class UsuarioService {
 
   async login(correo, contrasena) {
     const usuario = await Usuario.findOne({ correo }).select('+contrasena');
-    if (!usuario || usuario.contrasena !== contrasena) {
+    if (!usuario || !(await bcrypt.compare(contrasena, usuario.contrasena))) {
       return null;
     }
     const limpio = usuario.toObject();

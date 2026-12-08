@@ -12,7 +12,8 @@ const AvistamientoSchema = new mongoose.Schema({
   },
   fecha: { type: Date },
   notas: { type: String },
-  estadoValidacion: { type: String, default: 'pendiente' }
+  estadoValidacion: { type: String, default: 'pendiente' },
+  division: { provincia: String, canton: String } // provincia y cantón, copiados de la zona
 }, { collection: 'Avistamientos', versionKey: false }); // Especificar el nombre de la colección
 
 module.exports = mongoose.model('avistamiento', AvistamientoSchema);

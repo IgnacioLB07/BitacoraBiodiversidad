@@ -25,6 +25,12 @@ Tecnologías utilizadas
    `cd API` → `npm install` → `npm start`
 3. La API queda en `http://localhost:5000/api`.
 
+# Cuentas de prueba
+`BaseDatos/crear_bd.js` crea 5 cuentas de prueba: 1 admin (admin@bitacora.cr, entra a `/admin.html`), 2 expertos y 2 usuarios.
+Las contraseñas se guardan encriptadas con bcrypt y **no se publican en este repositorio**: se comparten en privado dentro del grupo.
+
+En la página pública solo se pueden crear cuentas de usuario o experto. Los administradores se crean desde el panel admin.
+
 # Cómo agregar una colección a la API
 Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 
@@ -56,3 +62,14 @@ Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 | Fotos | `/api/fotos` | Andrés | ✅ Listo |
 | Comentarios | `/api/comentarios` | Jimena Rivera | ✅ Listo | ✅ Listo
 | Validaciones | `/api/validaciones` | Andrés | ✅ Listo |
+| Division_territorial | `/api/division-territorial` (solo lectura) | Juan Carlos | ✅ Listo |
+
+# Consultas por Costa Rica (provincia y cantón)
+Cada avistamiento guarda una copia de su `division: { provincia, canton }`, tomada de su zona. Si no se manda, la API la completa sola.
+
+| Ruta | Qué devuelve |
+|---|---|
+| `GET /api/division-territorial` | Las 7 provincias con sus 84 cantones incrustados |
+| `GET /api/avistamientos/buscar?provincia=&canton=&especieId=&zonaId=&estado=&desde=&hasta=` | Avistamientos filtrados (todos los filtros son opcionales) |
+| `GET /api/avistamientos/reporte/provincias` | Las 7 provincias con total de avistamientos, especies distintas y cantones con actividad |
+| `GET /api/avistamientos/reporte/provincias/:provincia` | Una provincia agrupada por cantón |

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administración · Bitácora de Biodiversidad</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="bg-light">
+
+  <!-- Barra superior -->
+  <nav class="navbar navbar-dark bg-bitacora">
+    <div class="container-fluid">
+      <span class="navbar-brand d-flex align-items-center gap-2">
+        <i class="bi bi-tree-fill"></i>
+        Bitácora de Biodiversidad <span class="badge text-bg-light ms-1">Admin</span>
+      </span>
+      <div class="d-flex align-items-center gap-2">
+        <a href="/" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-up-right"></i> Ver sitio</a>
+        <span id="adminNombre" class="text-white small d-none"></span>
+        <button id="btnSalir" class="btn btn-sm btn-light d-none"><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Acceso: solo usuarios con rol admin -->
+  <main id="vistaLogin" class="container py-5 d-none">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h1 class="h4 mb-1">Panel de administración</h1>
+            <p class="text-muted small mb-4">Ingresa con una cuenta de rol <strong>admin</strong>.</p>
+            <form id="formLogin">
+              <div class="mb-3">
+                <label class="form-label" for="loginCorreo">Correo</label>
+                <input type="email" class="form-control" id="loginCorreo" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="loginPass">Contraseña</label>
+                <input type="password" class="form-control" id="loginPass" required />
+              </div>
+              <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+              <button type="submit" class="btn btn-success w-100">Ingresar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Panel -->
+  <main id="vistaPanel" class="container-fluid py-4 d-none">
+
+    <!-- Resumen -->
+    <div class="row g-3 mb-4" id="resumen"></div>
+
+    <!-- Pestañas por colección -->
+    <ul class="nav nav-tabs" id="tabs" role="tablist"></ul>
+
+    <div class="card border-top-0 rounded-top-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+          <!-- Filtros (solo Avistamientos) -->
+          <div id="filtros" class="d-flex flex-wrap align-items-end gap-2 flex-grow-1">
+            <div>
+              <label class="form-label small mb-1" for="fProvincia">Provincia</label>
+              <select id="fProvincia" class="form-select form-select-sm"></select>
+            </div>
+            <div>
+              <label class="form-label small mb-1" for="fCanton">Cantón</label>
+              <select id="fCanton" class="form-select form-select-sm" disabled></select>
+            </div>
+            <div>
+              <label class="form-label small mb-1" for="fEspecie">Especie</label>
+              <select id="fEspecie" class="form-select form-select-sm"></select>
+            </div>
+            <div>
+              <label class="form-label small mb-1" for="fEstado">Estado</label>
+              <select id="fEstado" class="form-select form-select-sm">
+                <option value="">Todos</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="corregido">Corregido</option>
+              </select>
+            </div>
+            <button id="btnLimpiar" class="btn btn-sm btn-outline-secondary"><i class="bi bi-x-circle"></i> Limpiar</button>
+          </div>
+          <div class="ms-auto d-flex gap-2">
+            <span id="contador" class="align-self-center text-muted small"></span>
+            <button id="btnNuevo" class="btn btn-success"><i class="bi bi-plus-lg"></i> <span id="btnNuevoTexto">Nuevo</span></button>
+          </div>
+        </div>
+
+        <!-- Tabla dinámica -->
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light" id="tablaHead"></thead>
+            <tbody id="tablaBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: formulario agregar / editar -->
+  <div class="modal fade" id="modalForm" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <form class="modal-content" id="formRegistro" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modalTitulo">Nuevo</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3" id="camposForm"></div>
+          <div id="formError" class="alert alert-danger py-2 small mt-3 mb-0 d-none"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-success" id="btnGuardar">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: confirmar eliminación -->
+  <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5">Eliminar registro</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          ¿Seguro que quieres eliminar <strong id="eliminarNombre"></strong>? Esta acción no se puede deshacer.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarEliminar">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avisos -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center border-0" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body" id="toastTexto"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

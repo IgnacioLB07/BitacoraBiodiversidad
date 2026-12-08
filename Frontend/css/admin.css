@@ -1,0 +1,19 @@
+/* css/admin.css — ajustes del panel admin sobre Bootstrap (colores de la Bitácora) */
+:root {
+  --bitacora: #2f6b45;
+  --bitacora-oscuro: #24543a;
+}
+
+.bg-bitacora { background-color: var(--bitacora); }
+
+.btn-success { background-color: var(--bitacora); border-color: var(--bitacora); }
+.btn-success:hover, .btn-success:focus { background-color: var(--bitacora-oscuro); border-color: var(--bitacora-oscuro); }
+
+.nav-tabs .nav-link { color: #495057; }
+.nav-tabs .nav-link.active { color: var(--bitacora); font-weight: 600; }
+
+.tarjeta-resumen .numero { font-size: 1.75rem; font-weight: 700; line-height: 1; }
+.tarjeta-resumen .icono { font-size: 1.5rem; color: var(--bitacora); }
+
+.table td.acciones { white-space: nowrap; width: 1%; }
+.text-cientifico { font-style: italic; color: #6c757d; font-size: .875rem; }
