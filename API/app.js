@@ -27,6 +27,7 @@ app.use('/api', require('./routes/estadoConservacionRoutes'));     // /api/estad
 app.use('/api', require('./routes/habitatRoutes'));                // /api/habitats       ✅
 app.use('/api', require('./routes/zonaRoutes'));                   // /api/zonas          ✅
 app.use('/api', require('./routes/logroRoutes'));                  // /api/logros         ✅
+app.use('/api', require('./routes/divisionTerritorialRoutes'));    // /api/division-territorial ✅
 app.use('/api', require('./routes/especieRoutes'));                // /api/especies       ✅
 
 // Principales

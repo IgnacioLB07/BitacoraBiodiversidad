@@ -56,3 +56,14 @@ Cada colección lleva 4 archivos, con estos nombres (ejemplo con Especies):
 | Fotos | `/api/fotos` | Andrés | ✅ Listo |
 | Comentarios | `/api/comentarios` | | Pendiente |
 | Validaciones | `/api/validaciones` | Andrés | ✅ Listo |
+| Division_territorial | `/api/division-territorial` (solo lectura) | Juan Carlos | ✅ Listo |
+
+# Consultas por Costa Rica (provincia y cantón)
+Cada avistamiento guarda una copia de su `division: { provincia, canton }`, tomada de su zona. Si no se manda, la API la completa sola.
+
+| Ruta | Qué devuelve |
+|---|---|
+| `GET /api/division-territorial` | Las 7 provincias con sus 84 cantones incrustados |
+| `GET /api/avistamientos/buscar?provincia=&canton=&especieId=&zonaId=&estado=&desde=&hasta=` | Avistamientos filtrados (todos los filtros son opcionales) |
+| `GET /api/avistamientos/reporte/provincias` | Las 7 provincias con total de avistamientos, especies distintas y cantones con actividad |
+| `GET /api/avistamientos/reporte/provincias/:provincia` | Una provincia agrupada por cantón |

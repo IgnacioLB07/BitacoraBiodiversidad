@@ -1,5 +1,5 @@
 // BaseDatos/crear_bd.js
-// Crea la base BitacoraBiodiversidad con sus 12 colecciones, validators, índices y datos iniciales.
+// Crea la base BitacoraBiodiversidad con sus 13 colecciones, validators, índices y datos iniciales.
 // Ejecutar desde CMD:  mongosh --file BaseDatos/crear_bd.js
 // ¡OJO! Borra la base completa y la vuelve a crear (se puede correr las veces que haga falta).
 
@@ -80,21 +80,50 @@ bd.Habitats.insertMany([
   { _id: "hab_playa", nombre: "Playa y costa", descripcion: "Arena, rocas y vegetación costera" }
 ]);
 
+// ---------------------------------------------------------------- Division_territorial (provincias con sus cantones incrustados)
+// Fuente: División Territorial Administrativa de Costa Rica: 7 provincias y 84 cantones (códigos oficiales: provincia + número de cantón)
+crear("Division_territorial", ["_id", "codigo", "nombre", "cantones"], {
+  codigo: { bsonType: "int", minimum: 1, maximum: 7 },
+  nombre: { bsonType: "string" },
+  cantones: {
+    bsonType: "array",
+    minItems: 1,
+    items: { bsonType: "object", required: ["codigo", "nombre"], properties: { codigo: { bsonType: "string" }, nombre: { bsonType: "string" } } }
+  }
+});
+bd.Division_territorial.insertMany([
+  { _id: "P1", codigo: NumberInt(1), nombre: "San José", cantones: [{ codigo: "101", nombre: "San José" }, { codigo: "102", nombre: "Escazú" }, { codigo: "103", nombre: "Desamparados" }, { codigo: "104", nombre: "Puriscal" }, { codigo: "105", nombre: "Tarrazú" }, { codigo: "106", nombre: "Aserrí" }, { codigo: "107", nombre: "Mora" }, { codigo: "108", nombre: "Goicoechea" }, { codigo: "109", nombre: "Santa Ana" }, { codigo: "110", nombre: "Alajuelita" }, { codigo: "111", nombre: "Vázquez de Coronado" }, { codigo: "112", nombre: "Acosta" }, { codigo: "113", nombre: "Tibás" }, { codigo: "114", nombre: "Moravia" }, { codigo: "115", nombre: "Montes de Oca" }, { codigo: "116", nombre: "Turrubares" }, { codigo: "117", nombre: "Dota" }, { codigo: "118", nombre: "Curridabat" }, { codigo: "119", nombre: "Pérez Zeledón" }, { codigo: "120", nombre: "León Cortés Castro" }] },
+  { _id: "P2", codigo: NumberInt(2), nombre: "Alajuela", cantones: [{ codigo: "201", nombre: "Alajuela" }, { codigo: "202", nombre: "San Ramón" }, { codigo: "203", nombre: "Grecia" }, { codigo: "204", nombre: "San Mateo" }, { codigo: "205", nombre: "Atenas" }, { codigo: "206", nombre: "Naranjo" }, { codigo: "207", nombre: "Palmares" }, { codigo: "208", nombre: "Poás" }, { codigo: "209", nombre: "Orotina" }, { codigo: "210", nombre: "San Carlos" }, { codigo: "211", nombre: "Zarcero" }, { codigo: "212", nombre: "Sarchí" }, { codigo: "213", nombre: "Upala" }, { codigo: "214", nombre: "Los Chiles" }, { codigo: "215", nombre: "Guatuso" }, { codigo: "216", nombre: "Río Cuarto" }] },
+  { _id: "P3", codigo: NumberInt(3), nombre: "Cartago", cantones: [{ codigo: "301", nombre: "Cartago" }, { codigo: "302", nombre: "Paraíso" }, { codigo: "303", nombre: "La Unión" }, { codigo: "304", nombre: "Jiménez" }, { codigo: "305", nombre: "Turrialba" }, { codigo: "306", nombre: "Alvarado" }, { codigo: "307", nombre: "Oreamuno" }, { codigo: "308", nombre: "El Guarco" }] },
+  { _id: "P4", codigo: NumberInt(4), nombre: "Heredia", cantones: [{ codigo: "401", nombre: "Heredia" }, { codigo: "402", nombre: "Barva" }, { codigo: "403", nombre: "Santo Domingo" }, { codigo: "404", nombre: "Santa Bárbara" }, { codigo: "405", nombre: "San Rafael" }, { codigo: "406", nombre: "San Isidro" }, { codigo: "407", nombre: "Belén" }, { codigo: "408", nombre: "Flores" }, { codigo: "409", nombre: "San Pablo" }, { codigo: "410", nombre: "Sarapiquí" }] },
+  { _id: "P5", codigo: NumberInt(5), nombre: "Guanacaste", cantones: [{ codigo: "501", nombre: "Liberia" }, { codigo: "502", nombre: "Nicoya" }, { codigo: "503", nombre: "Santa Cruz" }, { codigo: "504", nombre: "Bagaces" }, { codigo: "505", nombre: "Carrillo" }, { codigo: "506", nombre: "Cañas" }, { codigo: "507", nombre: "Abangares" }, { codigo: "508", nombre: "Tilarán" }, { codigo: "509", nombre: "Nandayure" }, { codigo: "510", nombre: "La Cruz" }, { codigo: "511", nombre: "Hojancha" }] },
+  { _id: "P6", codigo: NumberInt(6), nombre: "Puntarenas", cantones: [{ codigo: "601", nombre: "Puntarenas" }, { codigo: "602", nombre: "Esparza" }, { codigo: "603", nombre: "Buenos Aires" }, { codigo: "604", nombre: "Montes de Oro" }, { codigo: "605", nombre: "Osa" }, { codigo: "606", nombre: "Quepos" }, { codigo: "607", nombre: "Golfito" }, { codigo: "608", nombre: "Coto Brus" }, { codigo: "609", nombre: "Parrita" }, { codigo: "610", nombre: "Corredores" }, { codigo: "611", nombre: "Garabito" }, { codigo: "612", nombre: "Monteverde" }, { codigo: "613", nombre: "Puerto Jiménez" }] },
+  { _id: "P7", codigo: NumberInt(7), nombre: "Limón", cantones: [{ codigo: "701", nombre: "Limón" }, { codigo: "702", nombre: "Pococí" }, { codigo: "703", nombre: "Siquirres" }, { codigo: "704", nombre: "Talamanca" }, { codigo: "705", nombre: "Matina" }, { codigo: "706", nombre: "Guácimo" }] }
+]);
+
+// División (provincia y cantón) que se copia dentro de Zonas y Avistamientos para filtrar y agrupar sin $lookup
+const division = {
+  bsonType: "object",
+  required: ["provincia", "canton"],
+  properties: { provincia: { bsonType: "string" }, canton: { bsonType: "string" } }
+};
+
 // ---------------------------------------------------------------- 5. Zonas
-crear("Zonas", ["_id", "nombre", "tipo", "centro"], {
+crear("Zonas", ["_id", "nombre", "tipo", "centro", "division"], {
   nombre: { bsonType: "string" },
   tipo: { enum: ["parque_nacional", "reserva", "refugio", "canton"] },
-  centro: punto
+  centro: punto,
+  division: division
 });
 bd.Zonas.insertMany([
-  { _id: "zon01", nombre: "Parque Nacional Braulio Carrillo", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-83.96, 10.17] } },
-  { _id: "zon02", nombre: "Parque Nacional Manuel Antonio", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-84.15, 9.39] } },
-  { _id: "zon03", nombre: "Reserva Biológica Bosque Nuboso Monteverde", tipo: "reserva", centro: { type: "Point", coordinates: [-84.80, 10.30] } },
-  { _id: "zon04", nombre: "Parque Nacional Tortuguero", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-83.52, 10.54] } },
-  { _id: "zon05", nombre: "Parque Nacional Corcovado", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-83.59, 8.54] } },
-  { _id: "zon06", nombre: "Parque Nacional Palo Verde", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-85.34, 10.35] } },
-  { _id: "zon07", nombre: "Parque Nacional Cahuita", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-82.83, 9.74] } },
-  { _id: "zon08", nombre: "Parque Nacional Volcán Poás", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-84.23, 10.20] } }
+  { _id: "zon01", nombre: "Parque Nacional Braulio Carrillo", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-83.96, 10.17] }, division: { provincia: "Heredia", canton: "Sarapiquí" } },
+  { _id: "zon02", nombre: "Parque Nacional Manuel Antonio", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-84.15, 9.39] }, division: { provincia: "Puntarenas", canton: "Quepos" } },
+  { _id: "zon03", nombre: "Reserva Biológica Bosque Nuboso Monteverde", tipo: "reserva", centro: { type: "Point", coordinates: [-84.80, 10.30] }, division: { provincia: "Puntarenas", canton: "Monteverde" } },
+  { _id: "zon04", nombre: "Parque Nacional Tortuguero", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-83.52, 10.54] }, division: { provincia: "Limón", canton: "Pococí" } },
+  { _id: "zon05", nombre: "Parque Nacional Corcovado", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-83.59, 8.54] }, division: { provincia: "Puntarenas", canton: "Puerto Jiménez" } },
+  { _id: "zon06", nombre: "Parque Nacional Palo Verde", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-85.34, 10.35] }, division: { provincia: "Guanacaste", canton: "Bagaces" } },
+  { _id: "zon07", nombre: "Parque Nacional Cahuita", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-82.83, 9.74] }, division: { provincia: "Limón", canton: "Talamanca" } },
+  { _id: "zon08", nombre: "Parque Nacional Volcán Poás", tipo: "parque_nacional", centro: { type: "Point", coordinates: [-84.23, 10.20] }, division: { provincia: "Alajuela", canton: "Poás" } }
 ]);
 
 // ---------------------------------------------------------------- 6. Especies
@@ -170,15 +199,20 @@ crear("Avistamientos", ["usuarioId", "especieId", "zonaId", "ubicacion", "fecha"
   ubicacion: punto,
   fecha: { bsonType: "date" },
   notas: { bsonType: "string", maxLength: 500 },
-  estadoValidacion: { enum: ["pendiente", "confirmado", "corregido"] }
+  estadoValidacion: { enum: ["pendiente", "confirmado", "corregido"] },
+  division: division   // opcional: si no se manda, la API la copia de la zona
 });
 
 // _id fijos para poder enlazar Fotos, Comentarios y Validaciones
 const avi = [];
 for (let i = 0; i < 15; i++) avi.push(new ObjectId());
 
+// La división de cada avistamiento se copia de su zona
+const divisionDeZona = {};
+bd.Zonas.find({}, { division: 1 }).forEach(z => { divisionDeZona[z._id] = z.division; });
+
 function a(i, usuarioId, especieId, zonaId, lng, lat, fecha, notas, estado) {
-  return { _id: avi[i], usuarioId, especieId, zonaId, ubicacion: { type: "Point", coordinates: [lng, lat] }, fecha: new Date(fecha), notas, estadoValidacion: estado };
+  return { _id: avi[i], usuarioId, especieId, zonaId, ubicacion: { type: "Point", coordinates: [lng, lat] }, fecha: new Date(fecha), notas, estadoValidacion: estado, division: divisionDeZona[zonaId] };
 }
 bd.Avistamientos.insertMany([
   a(0, "usr01", "esp01", "zon01", -83.95, 10.16, "2026-10-10", "En una hoja cerca del río, de noche", "confirmado"),
@@ -261,6 +295,7 @@ bd.Avistamientos.createIndex({ ubicacion: "2dsphere" });   // mapa: avistamiento
 bd.Avistamientos.createIndex({ especieId: 1 });            // búsqueda por especie
 bd.Avistamientos.createIndex({ zonaId: 1 });               // búsqueda por zona
 bd.Avistamientos.createIndex({ fecha: -1 });               // búsqueda por fecha
+bd.Avistamientos.createIndex({ "division.provincia": 1, "division.canton": 1 }); // búsqueda y agrupación por provincia/cantón
 bd.Fotos.createIndex({ avistamientoId: 1 });
 bd.Comentarios.createIndex({ avistamientoId: 1 });
 bd.Validaciones.createIndex({ avistamientoId: 1 });

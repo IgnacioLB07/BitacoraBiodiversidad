@@ -56,6 +56,33 @@ class AvistamientoController {
       manejarError(res, err);
     }
   }
+
+  // GET /api/avistamientos/buscar?provincia=&canton=&especieId=&zonaId=&estado=&desde=&hasta=
+  async buscarAvistamientos(req, res) {
+    try {
+      res.json(await avistamientoService.buscarAvistamientos(req.query));
+    } catch (err) {
+      manejarError(res, err);
+    }
+  }
+
+  // GET /api/avistamientos/reporte/provincias
+  async reportePorProvincia(req, res) {
+    try {
+      res.json(await avistamientoService.reportePorProvincia());
+    } catch (err) {
+      manejarError(res, err);
+    }
+  }
+
+  // GET /api/avistamientos/reporte/provincias/:provincia
+  async reportePorCanton(req, res) {
+    try {
+      res.json(await avistamientoService.reportePorCanton(req.params.provincia));
+    } catch (err) {
+      manejarError(res, err);
+    }
+  }
 }
 
 module.exports = new AvistamientoController();
