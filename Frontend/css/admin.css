@@ -1,10 +1,10 @@
 /* css/admin.css — ajustes del panel admin sobre Bootstrap (colores de la Bitácora) */
 :root {
-  --bitacora: #2f6b45;
-  --bitacora-oscuro: #24543a;
+  --bitacora: #C2410C;
+  --bitacora-oscuro: #9A3412;
 }
 
-.bg-bitacora { background-color: var(--bitacora); }
+.bg-bitacora { background-color: #1C1917; }
 
 .btn-success { background-color: var(--bitacora); border-color: var(--bitacora); }
 .btn-success:hover, .btn-success:focus { background-color: var(--bitacora-oscuro); border-color: var(--bitacora-oscuro); }
@@ -13,7 +13,10 @@
 .nav-tabs .nav-link.active { color: var(--bitacora); font-weight: 600; }
 
 .tarjeta-resumen .numero { font-size: 1.75rem; font-weight: 700; line-height: 1; }
-.tarjeta-resumen .icono { font-size: 1.5rem; color: var(--bitacora); }
+.tarjeta-resumen .icono { font-size: 1.5rem; color: #EA580C; }
 
 .table td.acciones { white-space: nowrap; width: 1%; }
 .text-cientifico { font-style: italic; color: #6c757d; font-size: .875rem; }
+.dropdown-item.active, .dropdown-item:active { background-color: var(--bitacora); }
+.tarjeta-resumen { cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.tarjeta-resumen:hover, .tarjeta-resumen:focus-visible { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(194, 65, 12, .18) !important; }

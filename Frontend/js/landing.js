@@ -55,7 +55,7 @@ function pintarContadores(valores) {
 }
 
 // ---------------------------------------------------------------- Mapa por provincias
-const colorProvincia = (n) => (n >= 6 ? '#0F6E56' : n >= 3 ? '#1D9E75' : n >= 1 ? '#9FE1CB' : '#D3D1C7');
+const colorProvincia = (n) => (n >= 6 ? '#047857' : n >= 3 ? '#10B981' : n >= 1 ? '#A7F3D0' : '#E7E5E4');
 
 function mostrarResumen(p) {
   $('ppAyuda').textContent = 'Haz clic para ver el detalle por cantón';

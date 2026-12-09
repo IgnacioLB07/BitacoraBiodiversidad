@@ -1,25 +1,25 @@
 /* css/landing.css — página de inicio (sobre Bootstrap) */
 :root {
-  --bosque: #0F6E56;
-  --bosque-oscuro: #085041;
-  --menta: #E1F5EE;
-  --suave: #f6f7f5;
+  --bosque: #1C1917;
+  --bosque-oscuro: #9A3412;
+  --menta: #FFEDD5;
+  --suave: #fafaf9;
 }
 
-body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1b1e1c; }
+body { --acento: #C2410C; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1c1917; }
 .titulo-voz { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; }
 
 .bg-bosque { background-color: var(--bosque); }
 .text-bosque { color: var(--bosque-oscuro) !important; }
 .bg-suave { background-color: var(--suave); }
-.btn-bosque { background: var(--bosque); color: #fff; }
-.btn-bosque:hover, .btn-bosque:focus { background: var(--bosque-oscuro); color: #fff; }
+.btn-bosque { background: var(--acento); color: #fff; }
+.btn-bosque:hover, .btn-bosque:focus { background: #9A3412; color: #fff; }
 
 /* Hero */
-.hero { padding-bottom: 4rem; overflow: hidden; }
+.hero { padding-bottom: 4rem; overflow: hidden; background: linear-gradient(135deg, #1C1917 0%, #431407 100%); }
 .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; }
 .hero .lead { color: var(--menta); max-width: 34rem; }
-.eyebrow { color: #9FE1CB; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.eyebrow { color: #FDBA74; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
 .escena { width: 100%; max-height: 380px; }
 
 /* Animaciones de los animales */
@@ -35,8 +35,8 @@ body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1b1e1c; 
 
 /* Contadores: se montan sobre el borde del hero */
 .contadores { margin-top: -2.5rem; position: relative; z-index: 2; }
-.tarjeta-numero { background: #fff; border-radius: 16px; padding: 1.1rem 1.25rem; box-shadow: 0 6px 20px rgba(8, 80, 65, .12); display: flex; flex-direction: column; }
-.tarjeta-numero i { color: var(--bosque); font-size: 1.4rem; }
+.tarjeta-numero { background: #fff; border-radius: 16px; padding: 1.1rem 1.25rem; box-shadow: 0 6px 20px rgba(124, 45, 18, .12); display: flex; flex-direction: column; }
+.tarjeta-numero i { color: #EA580C; font-size: 1.4rem; }
 .tarjeta-numero .numero { font-size: 2.1rem; font-weight: 700; line-height: 1.1; margin-top: .25rem; }
 .tarjeta-numero small { color: #6c757d; }
 
@@ -44,10 +44,10 @@ body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1b1e1c; 
 .mapa svg { width: 100%; height: auto; max-height: 460px; }
 .mapa .prov { stroke: #fff; stroke-width: 1.5; cursor: pointer; transition: opacity .2s, transform .2s; }
 .mapa .prov:hover, .mapa .prov:focus { opacity: .8; outline: none; }
-.mapa .prov.activa { stroke: #04342C; stroke-width: 3; }
+.mapa .prov.activa { stroke: #064E3B; stroke-width: 3; }
 .leyenda .cuadro { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .panel-provincia { background: var(--suave); border-radius: 16px; padding: 1.5rem; min-height: 220px; }
-.panel-provincia li { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px solid #e7ebe8; }
+.panel-provincia li { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px solid #e7e5e4; }
 
 /* Tarjetas que se voltean */
 .tarjeta-especie { perspective: 900px; height: 280px; cursor: pointer; }
@@ -56,11 +56,11 @@ body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1b1e1c; 
 .tarjeta-especie .cara { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; overflow: hidden; }
 .tarjeta-especie .frente img { width: 100%; height: 100%; object-fit: cover; }
 .tarjeta-especie .frente .nombre { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem .9rem; color: #fff; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); }
-.tarjeta-especie .reverso { transform: rotateY(180deg); background: #fff; padding: 1.25rem; display: flex; flex-direction: column; border: 1px solid #e7ebe8; }
+.tarjeta-especie .reverso { transform: rotateY(180deg); background: #fff; padding: 1.25rem; display: flex; flex-direction: column; border: 1px solid #e7e5e4; }
 .tarjeta-especie .credito { margin-top: auto; font-size: .72rem; color: #6c757d; }
 .estado { align-self: flex-start; display: inline-block; font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; }
 
-.paso-icono { font-size: 2rem; color: var(--bosque); }
+.paso-icono { font-size: 2rem; color: #EA580C; }
 .cierre { background: var(--menta); }
 footer a { color: inherit; }
 
